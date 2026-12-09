@@ -232,6 +232,78 @@ final class MarkdownRendererTest extends UnitTestCase
     /**
      * @return array<string, array{string}>
      */
+    public static function captionLineBreaksDataProvider(): array
+    {
+        return [
+            'line break with a backslash' => ["\\\n"],
+            'plain line break' => ["\n"],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('captionLineBreaksDataProvider')]
+    public function renderShowsTheLineInItalicsBelowAnImageAsItsCaption(string $lineBreak): void
+    {
+        $manual = $this->render(
+            "# T\n\n![The page tree](../../Public/Manual/screen.png)" . $lineBreak . '*Pages and [folders](#manual-x)*',
+            $this->fixtureImages()
+        );
+
+        self::assertSame(
+            "<figure class=\"manual__figure\"><img src=\"/_assets/abc/Manual/screen.png\" alt=\"The page tree\" />\n"
+            . '<figcaption class="manual__caption">Pages and <a href="#manual-x">folders</a></figcaption></figure>',
+            trim($manual->introHtml)
+        );
+    }
+
+    #[Test]
+    public function renderKeepsTheCaptionBelowTheAltTextOfAnImageThatCannotBeShown(): void
+    {
+        $manual = $this->render("# T\n\n![Screenshot: the page tree](missing.png)\\\n*The page tree*");
+
+        self::assertSame(
+            "<figure class=\"manual__figure\"><em>Screenshot: the page tree</em>\n"
+            . '<figcaption class="manual__caption">The page tree</figcaption></figure>',
+            trim($manual->introHtml)
+        );
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function textThatIsNoCaptionDataProvider(): array
+    {
+        return [
+            'italic paragraph after an empty line' => ["![The page tree](../../Public/Manual/screen.png)\n\n*Screenshot: the list*"],
+            'line with more than italics' => ["![The page tree](../../Public/Manual/screen.png)\n*Pages* and folders"],
+            'bold line' => ["![The page tree](../../Public/Manual/screen.png)\n**Pages**"],
+            'title of the image' => ['![The page tree](../../Public/Manual/screen.png "Pages")'],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('textThatIsNoCaptionDataProvider')]
+    public function renderMakesNoCaptionOfOtherTextNearAnImage(string $markdown): void
+    {
+        $manual = $this->render("# T\n\n" . $markdown, $this->fixtureImages());
+
+        self::assertStringNotContainsString('<figure', $manual->introHtml);
+    }
+
+    private function fixtureImages(): ImageResolver
+    {
+        $resources = __DIR__ . '/../Fixtures/Extension/Resources';
+
+        return new ImageResolver(
+            $resources . '/Private/Manual',
+            $resources . '/Public',
+            static fn(string $path): string => '/_assets/abc/' . $path
+        );
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
     public static function frontMatterDatesDataProvider(): array
     {
         return [

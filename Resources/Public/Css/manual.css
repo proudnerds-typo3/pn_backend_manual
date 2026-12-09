@@ -211,6 +211,23 @@
     border: 1px solid var(--typo3-component-border-color, #ccc);
 }
 
+/* The caption sits close below its image, the space follows after it; the backend makes a figure
+   smaller, so both keep the size and color of the text */
+.manual__body .manual__figure {
+    margin: 0 0 1.5rem;
+    font-size: inherit;
+}
+
+.manual__body .manual__figure img {
+    display: block;
+}
+
+.manual__body .manual__caption {
+    margin-top: 0.5rem;
+    font-size: inherit;
+    font-style: italic;
+}
+
 /* Muted next to the heading, so it is always there for touch and keyboard without drawing attention */
 .manual__body .manual__feedback {
     display: inline-flex;
@@ -274,6 +291,7 @@
     }
 
     .manual__body img,
+    .manual__body .manual__figure,
     .manual__body tr {
         break-inside: avoid;
     }

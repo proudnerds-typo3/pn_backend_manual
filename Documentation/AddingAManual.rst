@@ -96,7 +96,8 @@ How the file is read
         -   The code color of the backend, on a light surface; long code such
             as a URL wraps.
     -   -   Images
-        -   See :ref:`adding-a-manual-images`.
+        -   See :ref:`adding-a-manual-images`; a title becomes a
+            :ref:`caption <adding-a-manual-captions>`.
 
 ..  _adding-a-manual-images:
 
@@ -146,5 +147,37 @@ a symlink out of :file:`Resources/Public`, an absolute path, a URL, a data URI,
 and file names with ``#`` or ``?``. So always write a meaningful alt text: it
 is what screen readers read, and what editors see while a screenshot does not
 exist yet.
+
+..  _adding-a-manual-captions:
+
+Captions
+--------
+
+To show a caption below an image, write it in italics on the line right
+below the image, and end the line of the image with a backslash ``\``:
+
+..  code-block:: markdown
+
+    ![The page tree in Content › Layout](../../Public/Manual/page-tree.png)\
+    *The page tree with a folder for the news items*
+
+The backslash is a line break in Markdown. Without it, the preview of your IDE
+and of GitHub or Bitbucket puts the caption next to an image that is narrower
+than the page. The backend shows the caption below the image either way.
+
+The image and its caption become a ``<figure>`` with a ``<figcaption>``, so
+they also belong together for screen readers. The caption is shown in italics,
+right below the image, and is printed on the same page. It may contain a link
+or code.
+
+-   The **alt text** describes what the image shows, for readers who cannot see
+    it.
+-   The **caption** tells every reader what to look at, or what the example
+    is.
+
+Only a line in italics directly below the image is a caption. Text in italics
+after an empty line stays a paragraph of its own, and the title of an image,
+``![Alt](path.png "Title")``, stays a tooltip. If the image cannot be shown,
+the caption stays below its alt text.
 
 Next: :ref:`register the manual as a widget <configuration>`.

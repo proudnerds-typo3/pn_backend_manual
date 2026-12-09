@@ -25,3 +25,10 @@ Writing tips
 -   Set :ref:`feedback <confval-option-feedback>` and read what comes in: the
     questions of readers show what is missing.
 -   Avoid text that only makes sense in another format ("Ctrl+click in Word").
+-   Give a screenshot a :ref:`caption <adding-a-manual-captions>` when it is
+    not obvious what to look at, or that it is an example.
+
+Further reading: `Wie schreibe ich eine gute Dokumentation?
+<https://werkraum.net/news/wie-schreibe-ich-eine-gute-dokumentation>`__ by
+Sandra Erbel (in German), on writing documentation that readers can scan and
+follow, with topics for concepts, tasks and reference.

@@ -10,6 +10,14 @@ Author
 Created and maintained by `ProudNerds <https://www.proudnerds.com/>`__:
 Jacco van der Post.
 
+Thanks
+======
+
+Thanks to Sandra Erbel of `werkraum <https://werkraum.net/>`__ for her article
+`Wie schreibe ich eine gute Dokumentation?
+<https://werkraum.net/news/wie-schreibe-ich-eine-gute-dokumentation>`__ (in
+German), with tips on writing documentation that readers can find their way in.
+
 Support
 =======
 

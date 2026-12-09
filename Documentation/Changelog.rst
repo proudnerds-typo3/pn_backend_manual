@@ -11,6 +11,15 @@ Releases follow `Semantic Versioning <https://semver.org/>`__. Only
 ``Major.Minor`` versions are published as separate documentation branches,
 because patch releases never introduce breaking changes or new features.
 
+1.3.0
+=====
+
+-   A line in italics right below an image is shown as its
+    :ref:`caption <adding-a-manual-captions>`, as a ``<figure>`` with a
+    ``<figcaption>``
+-   :ref:`Credits <credits>` and :ref:`writing tips <writing-tips>` link to
+    an article on writing good documentation
+
 1.2.0
 =====
 

@@ -38,9 +38,9 @@ What it does
     the manual never lags behind.
 
 **Written in plain Markdown**
-    Headings, lists, tables, links and screenshots. It previews in your IDE and
-    on GitHub or Bitbucket, and the same file can feed a Word export for the
-    client's archive.
+    Headings, lists, tables, links and screenshots with captions. It previews
+    in your IDE and on GitHub or Bitbucket, and the same file can feed a Word
+    export for the client's archive.
 
 **On paper too**
     A print button prints the manual or saves it as PDF, without the backend

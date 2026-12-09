@@ -47,6 +47,7 @@ print styles:
 -   leave out the docheader
 -   put the table of contents above the text
 -   start every chapter after the first on a new page
+-   keep an image with its caption, and a table row, on one page
 -   add the URL after each link to another site
 -   always use the light colors, also in a dark backend
 

@@ -25,7 +25,7 @@ code it describes, and editors open it from their dashboard.
   content element and update its chapter in the same commit; it is reviewed and
   deployed together with the code, so the manual never lags behind.
 - **Written in plain Markdown.** Headings, lists, tables, links and
-  screenshots. It previews in your IDE and on GitHub or Bitbucket, and the same
+  screenshots with captions. It previews in your IDE and on GitHub or Bitbucket, and the same
   file can feed a Word export for the client's archive.
 - **On paper too.** A print button prints the manual or saves it as PDF,
   without the backend around it, each chapter on a new page.
@@ -99,6 +99,11 @@ The source of that manual is in [`Documentation/`](Documentation/).
 
 Created and maintained by [ProudNerds](https://www.proudnerds.com/):
 Jacco van der Post.
+
+Thanks to Sandra Erbel of [werkraum](https://werkraum.net/) for her article
+[Wie schreibe ich eine gute Dokumentation?](https://werkraum.net/news/wie-schreibe-ich-eine-gute-dokumentation)
+(in German), with tips on writing documentation that readers can find their
+way in.
 
 ## License
 

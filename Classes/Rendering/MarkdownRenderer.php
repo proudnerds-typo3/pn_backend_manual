@@ -20,11 +20,16 @@ use League\CommonMark\Extension\GithubFlavoredMarkdownExtension;
 use League\CommonMark\Extension\HeadingPermalink\HeadingPermalinkExtension;
 use League\CommonMark\Extension\Table\Table;
 use League\CommonMark\Node\Block\Document;
+use League\CommonMark\Node\Block\Paragraph;
+use League\CommonMark\Node\Inline\Newline;
 use League\CommonMark\Node\Inline\Text;
 use League\CommonMark\Node\Node;
 use League\CommonMark\Node\StringContainerHelper;
 use League\CommonMark\Parser\MarkdownParser;
 use League\CommonMark\Renderer\HtmlRenderer;
+use ProudNerds\PnBackendManual\Rendering\Node\Figure;
+use ProudNerds\PnBackendManual\Rendering\Node\FigureCaption;
+use ProudNerds\PnBackendManual\Rendering\Node\FigureRenderer;
 use ProudNerds\PnBackendManual\Rendering\Node\VisuallyHidden;
 use ProudNerds\PnBackendManual\Rendering\Node\VisuallyHiddenRenderer;
 
@@ -71,10 +76,13 @@ final class MarkdownRenderer
         $environment->addExtension(new ExternalLinkExtension());
         $environment->addExtension(new DefaultAttributesExtension());
         $environment->addRenderer(VisuallyHidden::class, new VisuallyHiddenRenderer());
+        $environment->addRenderer(Figure::class, new FigureRenderer());
+        $environment->addRenderer(FigureCaption::class, new FigureRenderer());
         // Runs after the external link processor, which sets the target
         $environment->addEventListener(
             DocumentParsedEvent::class,
             function (DocumentParsedEvent $event) use ($images, $newWindowLabel): void {
+                $this->captionImages($event->getDocument());
                 $this->resolveImages($event->getDocument(), $images);
                 $this->labelNewWindowLinks($event->getDocument(), $newWindowLabel);
             },
@@ -179,6 +187,49 @@ final class MarkdownRenderer
     private function plainText(Node $node): string
     {
         return StringContainerHelper::getChildText($node, [HtmlInline::class, HtmlBlock::class]);
+    }
+
+    /**
+     * A paragraph of only an image and, on the next line, text in italics becomes a figure with
+     * that text as caption. Before the images are resolved, so a missing one keeps its caption.
+     */
+    private function captionImages(Document $document): void
+    {
+        $captioned = [];
+        foreach ($document->iterator() as $node) {
+            $parts = $node instanceof Paragraph ? $this->imageAndCaption($node) : null;
+            if ($parts !== null) {
+                $captioned[] = [$node, ...$parts];
+            }
+        }
+
+        foreach ($captioned as [$paragraph, $image, $emphasis]) {
+            $caption = new FigureCaption();
+            // The caption is in italics already, so the emphasis is left out
+            foreach ($emphasis->children() as $child) {
+                $caption->appendChild($child);
+            }
+            $figure = new Figure();
+            $figure->appendChild($image);
+            $figure->appendChild($caption);
+            $paragraph->replaceWith($figure);
+        }
+    }
+
+    /**
+     * @return array{Image, Emphasis}|null
+     */
+    private function imageAndCaption(Paragraph $paragraph): ?array
+    {
+        $image = $paragraph->firstChild();
+        $lineBreak = $image?->next();
+        $emphasis = $lineBreak?->next();
+        if ($image instanceof Image && $lineBreak instanceof Newline
+            && $emphasis instanceof Emphasis && $emphasis->next() === null) {
+            return [$image, $emphasis];
+        }
+
+        return null;
     }
 
     /**

@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.0] – 2026-12-09
+
+### Added
+
+- A line in italics right below an image becomes its caption: a `<figure>`
+  with a `<figcaption>`, in italics right below the image, on the same page in
+  print. End the line of the image with a backslash, so the caption is below
+  the image in the preview of an IDE as well. A paragraph in italics after an
+  empty line and the title of an image are left as they are; an image that
+  cannot be shown keeps its caption below the alt text
+- Credits and writing tips link to an article on writing good documentation
+
 ## [1.2.0] – 2026-10-22
 
 ### Added
@@ -92,7 +104,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   the same extension; others are replaced by their alt text
 - English, Dutch and German labels; light and dark backend
 
-[Unreleased]: https://github.com/proudnerds-typo3/pn_backend_manual/compare/1.2.0...HEAD
+[Unreleased]: https://github.com/proudnerds-typo3/pn_backend_manual/compare/1.3.0...HEAD
+[1.3.0]: https://github.com/proudnerds-typo3/pn_backend_manual/compare/1.2.0...1.3.0
 [1.2.0]: https://github.com/proudnerds-typo3/pn_backend_manual/compare/1.1.0...1.2.0
 [1.1.0]: https://github.com/proudnerds-typo3/pn_backend_manual/compare/1.0.1...1.1.0
 [1.0.1]: https://github.com/proudnerds-typo3/pn_backend_manual/compare/1.0.0...1.0.1
